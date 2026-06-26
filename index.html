@@ -936,15 +936,68 @@ function updateProgress() {
   }
 }
 
-function submitForm() {
+async function submitForm() {
   if (!validateStep(5)) return;
-  document.getElementById('progressBar').classList.add('hidden');
-  document.getElementById('step5').classList.add('hidden');
-  document.getElementById('bottomNav').classList.add('hidden');
-  document.getElementById('successScreen').classList.remove('hidden');
-  document.getElementById('refNum').textContent = 'KL-' + Date.now().toString().slice(-8);
-  document.getElementById('confEmail').textContent = document.getElementById('email').value;
-  window.scrollTo(0,0);
+
+  const btn = document.getElementById('btnNext');
+  btn.textContent = 'שולח...';
+  btn.disabled = true;
+
+  // Collect all covers
+  const covers = [];
+  document.querySelectorAll('[id^="cover_"]').forEach(c => { if (c.checked) covers.push(c.id.replace('cover_','')); });
+
+  // Collect health answers
+  const hqTexts = {
+    hq1: 'לב וכלי דם', hq2: 'סוכרת ובלוטת תריס', hq3: 'מחלה ממארת',
+    hq4: 'בעיות נשימה', hq5: 'בעיות אורתופדיות', hq6: 'הפרעות נפשיות',
+    hq7: 'תרופות קבועות', hq8: 'בירורים רפואיים פעילים'
+  };
+  let healthSummary = '';
+  Object.keys(hqTexts).forEach(k => {
+    healthSummary += `${hqTexts[k]}: ${hqAnswers[k] || 'לא נענה'}\n`;
+  });
+
+  const formData = {
+    שם: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+    'ת.ז': document.getElementById('idNum').value,
+    'תאריך לידה': document.getElementById('birthDate').value,
+    טלפון: document.getElementById('phone').value,
+    מייל: document.getElementById('email').value,
+    מגדר: document.getElementById('gender').value,
+    עישון: document.getElementById('smoker').value,
+    'קופת חולים': document.getElementById('kupat').value,
+    כיסויים: covers.join(', '),
+    'הצהרת בריאות': healthSummary,
+    'שיטת תשלום': document.getElementById('payMethod').value,
+    'מספר אסמכתא': 'KL-' + Date.now().toString().slice(-8)
+  };
+
+  try {
+    const res = await fetch('https://formspree.io/f/mdargojj', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+
+    if (res.ok) {
+      document.getElementById('progressBar').classList.add('hidden');
+      document.getElementById('step5').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      document.getElementById('successScreen').classList.remove('hidden');
+      document.getElementById('refNum').textContent = formData['מספר אסמכתא'];
+      document.getElementById('confEmail').textContent = formData['מייל'];
+      window.scrollTo(0,0);
+    } else {
+      alert('שגיאה בשליחה, נסה שוב');
+      btn.textContent = 'שלח בקשה ✓';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    alert('שגיאת רשת, בדוק חיבור לאינטרנט');
+    btn.textContent = 'שלח בקשה ✓';
+    btn.disabled = false;
+  }
 }
 
 // OTP
