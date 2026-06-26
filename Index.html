@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הצעה לביטוח בריאות | כלל ביטוח</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --clal-red: #C8102E;
+    --clal-dark: #1A1A2E;
+    --clal-gray: #F5F5F7;
+    --clal-mid: #6B7280;
+    --clal-border: #E2E8F0;
+    --clal-green: #059669;
+    --clal-yellow: #F59E0B;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: #F0F2F5;
+    min-height: 100vh;
+    color: var(--clal-dark);
+  }
+
+  /* Header */
+  .header {
+    background: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--clal-red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-box {
+    width: 40px; height: 40px;
+    background: var(--clal-red);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 14px;
+  }
+  .logo-text { font-size: 18px; font-weight: 700; color: var(--clal-red); }
+  .logo-sub { font-size: 11px; color: var(--clal-mid); }
+  .secure-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--clal-mid);
+    background: #F0FDF4; padding: 6px 12px; border-radius: 20px;
+    border: 1px solid #BBF7D0;
+  }
+
+  /* Progress */
+  .progress-container {
+    background: white;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--clal-border);
+  }
+  .progress-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-title { font-size: 13px; font-weight: 600; color: var(--clal-mid); }
+  .progress-steps { font-size: 13px; color: var(--clal-red); font-weight: 700; }
+  .progress-bar {
+    height: 6px; background: var(--clal-border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--clal-red);
+    border-radius: 3px; transition: width 0.5s ease;
+  }
+  .steps-dots {
+    display: flex; gap: 8px; margin-top: 12px; justify-content: space-between;
+  }
+  .step-dot {
+    flex: 1; text-align: center;
+    font-size: 10px; color: var(--clal-mid);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .step-dot .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--clal-border); transition: all 0.3s;
+  }
+  .step-dot.active .dot { background: var(--clal-red); transform: scale(1.4); }
+  .step-dot.done .dot { background: var(--clal-green); }
+  .step-dot.active span { color: var(--clal-red); font-weight: 600; }
+  .step-dot.done span { color: var(--clal-green); }
+
+  /* Main */
+  .main { padding: 24px 16px 100px; max-width: 600px; margin: 0 auto; }
+
+  /* Card */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-step-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FEF2F2; color: var(--clal-red);
+    font-size: 12px; font-weight: 600; padding: 4px 10px;
+    border-radius: 20px; margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 20px; font-weight: 700; margin-bottom: 6px;
+    color: var(--clal-dark);
+  }
+  .card .subtitle {
+    font-size: 14px; color: var(--clal-mid); margin-bottom: 24px; line-height: 1.6;
+  }
+
+  /* Form elements */
+  .field { margin-bottom: 20px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--clal-dark); margin-bottom: 8px;
+  }
+  .field label .required { color: var(--clal-red); margin-right: 2px; }
+  .field label .optional {
+    color: var(--clal-mid); font-weight: 400; font-size: 12px;
+  }
+
+  input[type="text"], input[type="tel"], input[type="email"],
+  input[type="date"], input[type="number"], select, textarea {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid var(--clal-border);
+    border-radius: 10px; font-family: 'Heebo', sans-serif;
+    font-size: 15px; color: var(--clal-dark);
+    background: white; transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none; direction: rtl;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--clal-red);
+    box-shadow: 0 0 0 3px rgba(200,16,46,0.08);
+  }
+  input.error, select.error { border-color: var(--clal-yellow); }
+  .field-hint { font-size: 12px; color: var(--clal-mid); margin-top: 5px; }
+  .field-error { font-size: 12px; color: var(--clal-yellow); margin-top: 5px; font-weight: 500; }
+
+  /* Row */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 400px) { .row { grid-template-columns: 1fr; } }
+
+  /* Toggle buttons */
+  .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toggle-btn {
+    padding: 10px 20px; border-radius: 8px;
+    border: 1.5px solid var(--clal-border);
+    background: white; cursor: pointer;
+    font-family: 'Heebo', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--clal-mid); transition: all 0.2s; user-select: none;
+  }
+  .toggle-btn:hover { border-color: var(--clal-red); color: var(--clal-red); }
+  .toggle-btn.selected {
+    border-color: var(--clal-red); background: #FEF2F2;
+    color: var(--clal-red); font-weight: 600;
+  }
+
+  /* Checkbox */
+  .checkbox-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px; border: 1.5px solid var(--clal-border);
+    border-radius: 10px; cursor: pointer; margin-bottom: 10px;
+    transition: all 0.2s; user-select: none;
+  }
+  .checkbox-item:hover { border-color: var(--clal-red); background: #FAFAFA; }
+  .checkbox-item.checked { border-color: var(--clal-red); background: #FEF2F2; }
+  .checkbox-item input[type="checkbox"] { display: none; }
+  .custom-check {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--clal-border); border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; margin-top: 1px;
+  }
+  .checkbox-item.checked .custom-check {
+    background: var(--clal-red); border-color: var(--clal-red);
+  }
+  .custom-check::after {
+    content: '✓'; color: white; font-size: 12px; font-weight: 700;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .checkbox-item.checked .custom-check::after { opacity: 1; }
+  .checkbox-text strong { display: block; font-size: 14px; font-weight: 600; }
+  .checkbox-text span { font-size: 12px; color: var(--clal-mid); }
+
+  /* Health question */
+  .health-question {
+    padding: 16px; border: 1.5px solid var(--clal-border);
+    border-radius: 10px; margin-bottom: 12px; transition: border-color 0.2s;
+  }
+  .health-question.answered { border-color: #D1FAE5; background: #F0FDF4; }
+  .health-question.answered-yes { border-color: #FDE68A; background: #FFFBEB; }
+  .hq-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .hq-text { font-size: 14px; line-height: 1.6; flex: 1; }
+  .hq-btns { display: flex; gap: 8px; flex-shrink: 0; margin-top: 2px; }
+  .hq-btn {
+    padding: 6px 16px; border-radius: 6px; border: 1.5px solid var(--clal-border);
+    cursor: pointer; font-family: 'Heebo', sans-serif; font-size: 13px;
+    font-weight: 600; background: white; transition: all 0.2s; user-select: none;
+  }
+  .hq-btn.yes.selected { background: var(--clal-yellow); border-color: var(--clal-yellow); color: white; }
+  .hq-btn.no.selected { background: var(--clal-green); border-color: var(--clal-green); color: white; }
+  .hq-expand {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid #FDE68A;
+    display: none;
+  }
+  .hq-expand.show { display: block; }
+  .hq-expand textarea {
+    min-height: 70px; font-size: 13px; padding: 10px 12px; margin-top: 0;
+  }
+
+  /* Declaration box */
+  .declaration-box {
+    background: #F8FAFC; border: 1.5px solid var(--clal-border);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  }
+  .declaration-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .declaration-box p { font-size: 12px; color: var(--clal-mid); line-height: 1.7; }
+
+  /* Summary */
+  .summary-block {
+    background: var(--clal-gray); border-radius: 10px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .summary-block h4 { font-size: 13px; font-weight: 700; color: var(--clal-mid); margin-bottom: 10px; }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; padding: 6px 0;
+    border-bottom: 1px solid var(--clal-border);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .val { font-weight: 600; }
+
+  /* Signature area */
+  .sig-canvas-wrap {
+    border: 2px dashed var(--clal-border); border-radius: 10px;
+    background: #FAFAFA; position: relative; overflow: hidden;
+    cursor: crosshair;
+  }
+  .sig-canvas-wrap canvas { display: block; width: 100%; touch-action: none; }
+  .sig-placeholder {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    color: #CBD5E1; font-size: 14px; pointer-events: none; text-align: center;
+  }
+  .sig-clear {
+    font-size: 12px; color: var(--clal-red); cursor: pointer;
+    text-decoration: underline; margin-top: 6px; display: inline-block;
+  }
+  .otp-wrap { display: flex; gap: 10px; align-items: flex-end; }
+  .otp-wrap input { flex: 1; letter-spacing: 6px; font-size: 20px; font-weight: 600; text-align: center; }
+  .otp-wrap button {
+    padding: 13px 16px; background: var(--clal-dark); color: white;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600;
+    white-space: nowrap; transition: background 0.2s;
+  }
+  .otp-wrap button:hover { background: #2D2D4E; }
+  .otp-sent { font-size: 12px; color: var(--clal-green); margin-top: 6px; font-weight: 600; }
+
+  /* Legal notice */
+  .legal-notice {
+    background: #FFFBEB; border: 1px solid #FDE68A;
+    border-radius: 10px; padding: 14px; margin-bottom: 16px;
+    font-size: 12px; color: #92400E; line-height: 1.7;
+    display: flex; gap: 10px;
+  }
+  .legal-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; right: 0; left: 0;
+    background: white; padding: 16px 16px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--clal-border);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    display: flex; gap: 12px; max-width: 600px; margin: 0 auto;
+  }
+  .btn-back {
+    padding: 14px 20px; border: 1.5px solid var(--clal-border);
+    border-radius: 10px; background: white; color: var(--clal-mid);
+    cursor: pointer; font-family: 'Heebo', sans-serif; font-size: 15px;
+    font-weight: 600; transition: all 0.2s; flex-shrink: 0;
+  }
+  .btn-back:hover { border-color: var(--clal-dark); color: var(--clal-dark); }
+  .btn-next {
+    flex: 1; padding: 14px; background: var(--clal-red); color: white;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-family: 'Heebo', sans-serif; font-size: 16px; font-weight: 700;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-next:hover { background: #A50D25; }
+  .btn-next:disabled { background: #CBD5E1; cursor: not-allowed; }
+
+  /* Success screen */
+  .success-screen {
+    text-align: center; padding: 48px 24px;
+  }
+  .success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: #D1FAE5; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+  .success-screen h2 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+  .success-screen p { font-size: 15px; color: var(--clal-mid); line-height: 1.7; }
+  .ref-number {
+    background: var(--clal-gray); border-radius: 10px; padding: 14px;
+    margin: 20px 0; font-size: 13px;
+  }
+  .ref-number strong { display: block; font-size: 22px; font-weight: 700; color: var(--clal-red); letter-spacing: 2px; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-box">כלל</div>
+    <div>
+      <div class="logo-text">כלל ביטוח</div>
+      <div class="logo-sub">ביטוח בריאות</div>
+    </div>
+  </div>
+  <div class="secure-badge">🔒 מאובטח SSL</div>
+</div>
+
+<!-- Progress -->
+<div class="progress-container" id="progressBar">
+  <div class="progress-label">
+    <span class="progress-title" id="stepTitle">פרטים אישיים</span>
+    <span class="progress-steps"><span id="stepNum">1</span> / 5</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+  <div class="steps-dots">
+    <div class="step-dot active" id="dot1"><div class="dot"></div><span>פרטים</span></div>
+    <div class="step-dot" id="dot2"><div class="dot"></div><span>כיסויים</span></div>
+    <div class="step-dot" id="dot3"><div class="dot"></div><span>בריאות</span></div>
+    <div class="step-dot" id="dot4"><div class="dot"></div><span>תשלום</span></div>
+    <div class="step-dot" id="dot5"><div class="dot"></div><span>אישור</span></div>
+  </div>
+</div>
+
+<div class="main" id="mainContent">
+
+<!-- ===== STEP 1: פרטים אישיים ===== -->
+<div id="step1">
+  <div class="card">
+    <div class="card-step-badge">📋 שלב 1 מתוך 5</div>
+    <h2>פרטים אישיים</h2>
+    <p class="subtitle">נא למלא את הפרטים כפי שמופיעים בתעודת הזהות.</p>
+
+    <div class="row">
+      <div class="field">
+        <label>שם פרטי <span class="required">*</span></label>
+        <input type="text" id="firstName" placeholder="ישראל">
+      </div>
+      <div class="field">
+        <label>שם משפחה <span class="required">*</span></label>
+        <input type="text" id="lastName" placeholder="ישראלי">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>ת.ז. <span class="required">*</span></label>
+        <input type="text" id="idNum" placeholder="000000000" maxlength="9">
+      </div>
+      <div class="field">
+        <label>תאריך לידה <span class="required">*</span></label>
+        <input type="date" id="birthDate">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>טלפון נייד <span class="required">*</span></label>
+        <input type="tel" id="phone" placeholder="050-0000000">
+        <div class="field-hint">ישמש לאימות זהות ב-OTP</div>
+      </div>
+      <div class="field">
+        <label>דואר אלקטרוני <span class="required">*</span></label>
+        <input type="email" id="email" placeholder="israel@gmail.com">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>מגדר <span class="required">*</span></label>
+      <div class="toggle-group">
+        <div class="toggle-btn" onclick="selectToggle(this,'gender','זכר')">זכר</div>
+        <div class="toggle-btn" onclick="selectToggle(this,'gender','נקבה')">נקבה</div>
+      </div>
+      <input type="hidden" id="gender">
+    </div>
+
+    <div class="field">
+      <label>האם אתה מעשן/ת? <span class="required">*</span></label>
+      <div class="toggle-group">
+        <div class="toggle-btn" onclick="selectToggle(this,'smoker','כן')">כן</div>
+        <div class="toggle-btn" onclick="selectToggle(this,'smoker','לא')">לא</div>
+        <div class="toggle-btn" onclick="selectToggle(this,'smoker','הפסקתי בשנתיים האחרונות')">הפסקתי לאחרונה</div>
+      </div>
+      <input type="hidden" id="smoker">
+      <div class="field-hint">כולל סיגריות, נרגילה, סיגריה אלקטרונית</div>
+    </div>
+
+    <div class="field">
+      <label>קופת חולים <span class="required">*</span></label>
+      <select id="kupat">
+        <option value="">-- בחר קופה --</option>
+        <option>מכבי</option>
+        <option>כללית</option>
+        <option>מאוחדת</option>
+        <option>לאומית</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STEP 2: כיסויים מבוקשים ===== -->
+<div id="step2" class="hidden">
+  <div class="card">
+    <div class="card-step-badge">🛡️ שלב 2 מתוך 5</div>
+    <h2>כיסויים מבוקשים</h2>
+    <p class="subtitle">בחר את הכיסויים הרצויים. ניתן לבחור יותר מאחד.</p>
+
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_ניתוחים')">
+      <input type="checkbox" id="cover_ניתוחים">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>🏥 ניתוחים ואשפוז</strong>
+        <span>כיסוי לניתוחים בארץ ובחו"ל, כולל ניתוחים מעבר לשב"ן</span>
+      </div>
+    </div>
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_תרופות')">
+      <input type="checkbox" id="cover_תרופות">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>💊 תרופות מחוץ לסל</strong>
+        <span>תרופות יקרות שאינן כלולות בסל הבריאות הממלכתי</span>
+      </div>
+    </div>
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_שיניים')">
+      <input type="checkbox" id="cover_שיניים">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>🦷 טיפולי שיניים</strong>
+        <span>כתרים, שתלים, טיפולים שורש ועוד</span>
+      </div>
+    </div>
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_אמבולנס')">
+      <input type="checkbox" id="cover_אמבולנס">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>🚑 שירותי חירום ואמבולנס</strong>
+        <span>פינוי רפואי, ייעוץ רפואי טלפוני 24/7</span>
+      </div>
+    </div>
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_סיעוד')">
+      <input type="checkbox" id="cover_סיעוד">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>🏠 ביטוח סיעוד</strong>
+        <span>כיסוי לאובדן עצמאות ותשלום קצבה חודשית</span>
+      </div>
+    </div>
+    <div class="checkbox-item" onclick="toggleCheck(this,'cover_חוץ')">
+      <input type="checkbox" id="cover_חוץ">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>🌍 טיפולים בחו"ל</strong>
+        <span>ניתוחים והליכים רפואיים מחוץ לישראל</span>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <label>מועמדים נוספים <span class="optional">(אופציונלי)</span></label>
+      <select id="extraMembers">
+        <option value="0">רק אני</option>
+        <option value="1">אני + בן/בת זוג</option>
+        <option value="2">אני + ילד/ים</option>
+        <option value="3">משפחה מלאה</option>
+      </select>
+      <div class="field-hint">מועמדים נוספים ידרשו הצהרת בריאות נפרדת</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STEP 3: הצהרת בריאות ===== -->
+<div id="step3" class="hidden">
+  <div class="card">
+    <div class="card-step-badge">❤️ שלב 3 מתוך 5</div>
+    <h2>הצהרת בריאות</h2>
+    <p class="subtitle">חובה לענות על כל השאלות באופן מדויק ומלא. מידע לא נכון עלול לפגוע בכיסוי הביטוחי.</p>
+
+    <div class="legal-notice">
+      <div class="legal-icon">⚖️</div>
+      <div>לפי חוק חוזה הביטוח, תשמ"א-1981 <strong>חלה עליך חובת גילוי מלאה.</strong> מסירת מידע חלקי או כוזב עלולה לגרום לביטול הפוליסה ואי תשלום תגמולי ביטוח.</div>
+    </div>
+
+    <!-- שאלות בריאות -->
+    <div class="health-question" id="hq1">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת אי פעם עם מחלת לב, כלי דם, יתר לחץ דם או הפרעות קצב?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq1','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq1','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq1-exp">
+        <textarea placeholder="פרט את האבחנה, שנת הגילוי והטיפול הנוכחי..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq2">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת עם סוכרת, בעיות בבלוטת התריס, או הפרעות הורמונליות?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq2','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq2','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq2-exp">
+        <textarea placeholder="פרט את האבחנה, שנת הגילוי והטיפול הנוכחי..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq3">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת אי פעם עם מחלה ממארת (סרטן) מכל סוג שהוא?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq3','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq3','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq3-exp">
+        <textarea placeholder="פרט את האבחנה, שנת הגילוי, טיפול ומצב נוכחי..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq4">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת עם בעיות נשימה: אסטמה, COPD, מחלות ריאה כרוניות?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq4','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq4','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq4-exp">
+        <textarea placeholder="פרט את האבחנה..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq5">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת עם בעיות אורתופדיות: פגיעה בעמוד שדרה, מפרקים, גידים?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq5','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq5','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq5-exp">
+        <textarea placeholder="פרט את הבעיה..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq6">
+      <div class="hq-top">
+        <div class="hq-text">האם אובחנת עם הפרעות נפשיות, חרדה, דיכאון, או טופלת ע"י פסיכיאטר?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq6','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq6','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq6-exp">
+        <textarea placeholder="פרט..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq7">
+      <div class="hq-top">
+        <div class="hq-text">האם אתה נוטל תרופות באופן קבוע (מרשם רופא)?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq7','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq7','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq7-exp">
+        <textarea placeholder="ציין שם התרופה, מינון, ולמה נועדה..."></textarea>
+      </div>
+    </div>
+
+    <div class="health-question" id="hq8">
+      <div class="hq-top">
+        <div class="hq-text">האם אתה עובר/ת בימים אלו בירורים רפואיים או ממתין/ת לניתוח?</div>
+        <div class="hq-btns">
+          <div class="hq-btn yes" onclick="answerHQ('hq8','כן')">כן</div>
+          <div class="hq-btn no" onclick="answerHQ('hq8','לא')">לא</div>
+        </div>
+      </div>
+      <div class="hq-expand" id="hq8-exp">
+        <textarea placeholder="פרט את הבירור..."></textarea>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <label>ויתור על סודיות רפואית</label>
+      <div class="checkbox-item" onclick="toggleCheck(this,'waiver')">
+        <input type="checkbox" id="waiver">
+        <div class="custom-check"></div>
+        <div class="checkbox-text">
+          <strong>אני מאשר/ת ויתור על סודיות רפואית</strong>
+          <span>הרשאה לכלל ביטוח לקבל מידע רפואי מכל גורם רפואי לצורך בחינת הבקשה ויישוב תביעות</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STEP 4: אמצעי תשלום ===== -->
+<div id="step4" class="hidden">
+  <div class="card">
+    <div class="card-step-badge">💳 שלב 4 מתוך 5</div>
+    <h2>אמצעי תשלום</h2>
+    <p class="subtitle">דמי הביטוח ייגבו מדי חודש לפי פוליסת הביטוח.</p>
+
+    <div class="field">
+      <label>שיטת תשלום <span class="required">*</span></label>
+      <div class="toggle-group">
+        <div class="toggle-btn" onclick="selectToggle(this,'payMethod','כרטיס אשראי')">כרטיס אשראי</div>
+        <div class="toggle-btn" onclick="selectToggle(this,'payMethod','הוראת קבע בנקאית')">הוראת קבע</div>
+      </div>
+      <input type="hidden" id="payMethod">
+    </div>
+
+    <div id="creditSection">
+      <div class="row">
+        <div class="field">
+          <label>מספר כרטיס <span class="required">*</span></label>
+          <input type="text" id="ccNum" placeholder="0000 0000 0000 0000" maxlength="19">
+        </div>
+        <div class="field">
+          <label>תאריך תפוגה <span class="required">*</span></label>
+          <input type="text" id="ccExp" placeholder="MM/YY" maxlength="5">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>CVV <span class="required">*</span></label>
+          <input type="text" id="ccCvv" placeholder="000" maxlength="4">
+        </div>
+        <div class="field">
+          <label>שם בעל הכרטיס <span class="required">*</span></label>
+          <input type="text" id="ccName" placeholder="ישראל ישראלי">
+        </div>
+      </div>
+    </div>
+
+    <div id="bankSection" class="hidden">
+      <div class="row">
+        <div class="field">
+          <label>שם הבנק <span class="required">*</span></label>
+          <select id="bankName">
+            <option value="">-- בחר בנק --</option>
+            <option>בנק הפועלים</option>
+            <option>בנק לאומי</option>
+            <option>בנק דיסקונט</option>
+            <option>מזרחי טפחות</option>
+            <option>הבנק הבינלאומי</option>
+            <option>אחר</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>סניף <span class="required">*</span></label>
+          <input type="text" id="bankBranch" placeholder="000">
+        </div>
+      </div>
+      <div class="field">
+        <label>מספר חשבון <span class="required">*</span></label>
+        <input type="text" id="bankAccount" placeholder="000000">
+      </div>
+    </div>
+
+    <div class="legal-notice" style="margin-top:8px">
+      <div class="legal-icon">🔒</div>
+      <div>פרטי התשלום מוצפנים ומאובטחים ב-SSL. כלל ביטוח לא שומרת את פרטי הכרטיס המלאים.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STEP 5: אישור וחתימה ===== -->
+<div id="step5" class="hidden">
+  <div class="card">
+    <div class="card-step-badge">✍️ שלב 5 מתוך 5</div>
+    <h2>סיכום ואישור סופי</h2>
+    <p class="subtitle">בדוק את הפרטים לפני החתימה הסופית.</p>
+
+    <div class="summary-block">
+      <h4>פרטים אישיים</h4>
+      <div class="summary-row"><span>שם</span><span class="val" id="sum_name">—</span></div>
+      <div class="summary-row"><span>ת.ז.</span><span class="val" id="sum_id">—</span></div>
+      <div class="summary-row"><span>טלפון</span><span class="val" id="sum_phone">—</span></div>
+      <div class="summary-row"><span>קופת חולים</span><span class="val" id="sum_kupa">—</span></div>
+    </div>
+
+    <div class="summary-block">
+      <h4>כיסויים נבחרים</h4>
+      <div class="summary-row"><span id="sum_covers">—</span></div>
+    </div>
+
+    <div class="declaration-box">
+      <h4>הצהרת המבוטח</h4>
+      <p>אני הח"מ מצהיר/ה כי כל הפרטים שמסרתי בטופס זה הם נכונים ומלאים, ניתנים מרצוני החופשי. ידוע לי כי מסירת מידע חלקי או כוזב עלולה לגרום לביטול הפוליסה ואי תשלום תגמולי ביטוח. אני מאשר/ת את הויתור על סודיות רפואית ואת תנאי הפוליסה של כלל ביטוח.</p>
+    </div>
+
+    <!-- אימות OTP -->
+    <div class="field">
+      <label>🔐 אימות זהות (נדרש על פי חוק)</label>
+      <p style="font-size:13px; color:var(--clal-mid); margin-bottom:10px">קוד אימות יישלח לנייד שהזנת לאישור זהותך</p>
+      <div class="otp-wrap">
+        <input type="text" id="otpInput" placeholder="—  —  —  —  —  —" maxlength="6">
+        <button onclick="sendOTP()">שלח קוד</button>
+      </div>
+      <div class="otp-sent hidden" id="otpSentMsg">✅ קוד נשלח למספר <span id="otpPhone"></span></div>
+    </div>
+
+    <!-- חתימה -->
+    <div class="field">
+      <label>✍️ חתימה דיגיטלית</label>
+      <p style="font-size:13px; color:var(--clal-mid); margin-bottom:10px">חתום/י בתיבה למטה באמצעות האצבע או העכבר</p>
+      <div class="sig-canvas-wrap">
+        <canvas id="sigCanvas" height="150"></canvas>
+        <div class="sig-placeholder" id="sigPlaceholder">חתום/י כאן</div>
+      </div>
+      <span class="sig-clear" onclick="clearSig()">נקה חתימה</span>
+    </div>
+
+    <div class="checkbox-item" onclick="toggleCheck(this,'finalConfirm')">
+      <input type="checkbox" id="finalConfirm">
+      <div class="custom-check"></div>
+      <div class="checkbox-text">
+        <strong>אני מאשר/ת את כל הפרטים ומסכים/ה לתנאי הפוליסה</strong>
+        <span>לרבות הצהרת הבריאות, הויתור על סודיות רפואית ואת תנאי התשלום</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Screen -->
+<div id="successScreen" class="card success-screen hidden">
+  <div class="success-icon">✅</div>
+  <h2>הבקשה הוגשה בהצלחה!</h2>
+  <p>הבקשה לביטוח הבריאות שלך התקבלה בכלל ביטוח.<br>נציג יצור איתך קשר תוך 2 ימי עסקים.</p>
+  <div class="ref-number">
+    מספר אסמכתא<br>
+    <strong id="refNum">—</strong>
+  </div>
+  <p style="font-size:13px">אישור נשלח ל-<strong id="confEmail">—</strong></p>
+</div>
+
+</div><!-- /main -->
+
+<!-- Bottom Nav -->
+<div class="bottom-nav" id="bottomNav">
+  <button class="btn-back hidden" id="btnBack" onclick="prevStep()">← חזור</button>
+  <button class="btn-next" id="btnNext" onclick="nextStep()">המשך ←</button>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 5;
+const hqAnswers = {};
+let sigDrawing = false;
+let sigHasContent = false;
+let otpVerified = false;
+
+const stepTitles = ['פרטים אישיים','כיסויים מבוקשים','הצהרת בריאות','אמצעי תשלום','אישור וחתימה'];
+
+function selectToggle(el, field, val) {
+  el.closest('.toggle-group').querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById(field).value = val;
+
+  if (field === 'payMethod') {
+    document.getElementById('creditSection').classList.toggle('hidden', val !== 'כרטיס אשראי');
+    document.getElementById('bankSection').classList.toggle('hidden', val !== 'הוראת קבע בנקאית');
+  }
+}
+
+function toggleCheck(el, field) {
+  el.classList.toggle('checked');
+  const cb = document.getElementById(field);
+  if (cb) cb.checked = el.classList.contains('checked');
+}
+
+function answerHQ(id, ans) {
+  hqAnswers[id] = ans;
+  const el = document.getElementById(id);
+  const btns = el.querySelectorAll('.hq-btn');
+  btns.forEach(b => b.classList.remove('selected'));
+  const btn = el.querySelector(`.hq-btn.${ans === 'כן' ? 'yes' : 'no'}`);
+  if (btn) btn.classList.add('selected');
+  el.classList.remove('answered','answered-yes');
+  el.classList.add(ans === 'כן' ? 'answered-yes' : 'answered');
+  const exp = document.getElementById(id + '-exp');
+  if (ans === 'כן') exp.classList.add('show');
+  else exp.classList.remove('show');
+}
+
+function validateStep(step) {
+  if (step === 1) {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const id = document.getElementById('idNum').value.trim();
+    const bd = document.getElementById('birthDate').value;
+    const ph = document.getElementById('phone').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const ge = document.getElementById('gender').value;
+    const sm = document.getElementById('smoker').value;
+    const kp = document.getElementById('kupat').value;
+    if (!fn || !ln || !id || !bd || !ph || !em || !ge || !sm || !kp) {
+      alert('נא למלא את כל שדות החובה');
+      return false;
+    }
+    if (id.length < 7) { alert('ת.ז. לא תקינה'); return false; }
+    return true;
+  }
+  if (step === 2) {
+    const checks = document.querySelectorAll('[id^="cover_"]');
+    let any = false;
+    checks.forEach(c => { if (c.checked) any = true; });
+    if (!any) { alert('נא לבחור לפחות כיסוי אחד'); return false; }
+    return true;
+  }
+  if (step === 3) {
+    const total = 8;
+    if (Object.keys(hqAnswers).length < total) {
+      alert('נא לענות על כל שאלות הבריאות');
+      return false;
+    }
+    if (!document.getElementById('waiver').checked) {
+      alert('נא לאשר את הויתור על סודיות רפואית');
+      return false;
+    }
+    return true;
+  }
+  if (step === 4) {
+    const pm = document.getElementById('payMethod').value;
+    if (!pm) { alert('נא לבחור שיטת תשלום'); return false; }
+    return true;
+  }
+  if (step === 5) {
+    if (!otpVerified) { alert('נא לאמת את זהותך באמצעות קוד OTP'); return false; }
+    if (!sigHasContent) { alert('נא לחתום בתיבת החתימה'); return false; }
+    if (!document.getElementById('finalConfirm').checked) {
+      alert('נא לאשר את הפרטים ותנאי הפוליסה');
+      return false;
+    }
+    return true;
+  }
+  return true;
+}
+
+function fillSummary() {
+  const fn = document.getElementById('firstName').value;
+  const ln = document.getElementById('lastName').value;
+  document.getElementById('sum_name').textContent = fn + ' ' + ln;
+  document.getElementById('sum_id').textContent = document.getElementById('idNum').value;
+  document.getElementById('sum_phone').textContent = document.getElementById('phone').value;
+  document.getElementById('sum_kupa').textContent = document.getElementById('kupat').value;
+  document.getElementById('otpPhone').textContent = document.getElementById('phone').value;
+
+  const covers = [];
+  document.querySelectorAll('[id^="cover_"]').forEach(c => {
+    if (c.checked) covers.push(c.id.replace('cover_',''));
+  });
+  document.getElementById('sum_covers').textContent = covers.join(' | ') || '—';
+
+  // OTP phone
+  document.getElementById('otpPhone').textContent = document.getElementById('phone').value;
+}
+
+function nextStep() {
+  if (!validateStep(currentStep)) return;
+  if (currentStep === 5) { submitForm(); return; }
+  if (currentStep === 4) fillSummary();
+
+  document.getElementById('step' + currentStep).classList.add('hidden');
+  currentStep++;
+  document.getElementById('step' + currentStep).classList.remove('hidden');
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function prevStep() {
+  document.getElementById('step' + currentStep).classList.add('hidden');
+  currentStep--;
+  document.getElementById('step' + currentStep).classList.remove('hidden');
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function updateProgress() {
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stepNum').textContent = currentStep;
+  document.getElementById('stepTitle').textContent = stepTitles[currentStep - 1];
+  document.getElementById('btnBack').classList.toggle('hidden', currentStep === 1);
+  document.getElementById('btnNext').textContent = currentStep === 5 ? 'שלח בקשה ✓' : 'המשך ←';
+
+  for (let i = 1; i <= totalSteps; i++) {
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active','done');
+    if (i < currentStep) dot.classList.add('done');
+    else if (i === currentStep) dot.classList.add('active');
+  }
+}
+
+function submitForm() {
+  if (!validateStep(5)) return;
+  document.getElementById('progressBar').classList.add('hidden');
+  document.getElementById('step5').classList.add('hidden');
+  document.getElementById('bottomNav').classList.add('hidden');
+  document.getElementById('successScreen').classList.remove('hidden');
+  document.getElementById('refNum').textContent = 'KL-' + Date.now().toString().slice(-8);
+  document.getElementById('confEmail').textContent = document.getElementById('email').value;
+  window.scrollTo(0,0);
+}
+
+// OTP
+function sendOTP() {
+  const ph = document.getElementById('phone').value;
+  if (!ph) { alert('לא נמצא מספר טלפון'); return; }
+  document.getElementById('otpSentMsg').classList.remove('hidden');
+  // Simulate OTP – in real use, connect to API
+  setTimeout(() => {
+    document.getElementById('otpInput').addEventListener('input', function() {
+      if (this.value.length === 6) {
+        otpVerified = true;
+        this.style.borderColor = 'var(--clal-green)';
+        this.style.background = '#F0FDF4';
+      }
+    });
+  }, 500);
+}
+
+// Signature canvas
+window.addEventListener('load', () => {
+  const canvas = document.getElementById('sigCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const w = canvas.parentElement.clientWidth;
+    canvas.width = w;
+    canvas.height = 150;
+    ctx.strokeStyle = '#1A1A2E';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const sc = canvas.width / r.width;
+    if (e.touches) {
+      return { x: (e.touches[0].clientX - r.left) * sc, y: (e.touches[0].clientY - r.top) * sc };
+    }
+    return { x: (e.clientX - r.left) * sc, y: (e.clientY - r.top) * sc };
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    sigDrawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    document.getElementById('sigPlaceholder').style.display = 'none';
+  }
+  function draw(e) {
+    if (!sigDrawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    sigHasContent = true;
+  }
+  function endDraw(e) { sigDrawing = false; }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove', draw, { passive: false });
+  canvas.addEventListener('touchend', endDraw);
+});
+
+function clearSig() {
+  const canvas = document.getElementById('sigCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sigHasContent = false;
+  document.getElementById('sigPlaceholder').style.display = '';
+}
+
+// Credit card formatting
+document.addEventListener('DOMContentLoaded', () => {
+  const cc = document.getElementById('ccNum');
+  if (cc) cc.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').slice(0,16);
+    this.value = v.replace(/(.{4})/g,'$1 ').trim();
+  });
+  const exp = document.getElementById('ccExp');
+  if (exp) exp.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length >= 2) v = v.slice(0,2) + '/' + v.slice(2,4);
+    this.value = v;
+  });
+});
+</script>
+</body>
+</html>
